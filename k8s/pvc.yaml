@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: inventory-sqlite-pvc
+  namespace: inventory
+  labels:
+    app.kubernetes.io/name: inventory-tracker
+    app.kubernetes.io/component: database
+spec:
+  accessModes:
+    - ReadWriteOnce    # SQLite is single-writer; must use RWO
+  resources:
+    requests:
+      storage: 1Gi
+  # storageClassName: standard  # Uncomment and set to your cluster's StorageClass
+  #                              # Defaults to the cluster default if omitted

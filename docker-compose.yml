@@ -1,0 +1,31 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner      # Build all stages up to the final runner
+    image: inventory-tracker:latest
+    container_name: inventory-tracker
+    ports:
+      - "3000:3000"       # Host:Container
+    environment:
+      - DATABASE_URL=file:/app/data/inventory.db
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    volumes:
+      - inventory_data:/app/data   # Persist SQLite DB across container restarts
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/products || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  inventory_data:
+    driver: local
+    labels:
+      app: inventory-tracker
+      description: "SQLite database persistent storage"

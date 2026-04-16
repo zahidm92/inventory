@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inventory-tracker-config
+  namespace: inventory
+  labels:
+    app.kubernetes.io/name: inventory-tracker
+data:
+  # SQLite DB path inside the pod — must match the volume mount path
+  DATABASE_URL: "file:/app/data/inventory.db"
+  NODE_ENV: "production"
+  PORT: "3000"
+  HOSTNAME: "0.0.0.0"
+  NEXT_TELEMETRY_DISABLED: "1"
